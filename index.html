@@ -329,30 +329,111 @@
 </style>
 
 <style id="ns-dual-cloud-style">
-    @keyframes nsFlowMove {
-        0% { background-position: 0% 50%; }
-        100% { background-position: 200% 50%; }
+    @keyframes nsDcFloatA {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-9px); }
     }
-    .ns-dc-flow-line {
-        height: 2px;
-        background: linear-gradient(90deg, rgba(56,189,248,0.15), #38BDF8, #F59E0B, #10B981, #A855F7, rgba(56,189,248,0.15));
-        background-size: 200% 100%;
-        animation: nsFlowMove 3.2s linear infinite;
+    @keyframes nsDcFloatB {
+        0%, 100% { transform: translateY(-7px); }
+        50% { transform: translateY(4px); }
+    }
+    @keyframes nsDcHudFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-4px); }
+    }
+    @keyframes nsDcPacketMove {
+        0% { left: -14%; opacity: 0; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { left: 108%; opacity: 0; }
+    }
+    @keyframes nsDcShimmer {
+        0% { transform: translateX(-120%) skewX(-18deg); }
+        100% { transform: translateX(260%) skewX(-18deg); }
+    }
+    @keyframes nsDcWave {
+        0%, 100% { transform: scaleY(0.28); opacity: 0.65; }
+        50% { transform: scaleY(1); opacity: 1; }
+    }
+    @keyframes nsDcGlowAmber {
+        0%, 100% { box-shadow: 0 12px 32px -12px rgba(245, 158, 11, 0.24), 0 0 0 1px rgba(251, 191, 36, 0.28); }
+        50% { box-shadow: 0 22px 46px -12px rgba(245, 158, 11, 0.42), 0 0 24px -6px rgba(56, 189, 248, 0.28); }
+    }
+    @keyframes nsDcGlowEmerald {
+        0%, 100% { box-shadow: 0 12px 32px -12px rgba(16, 185, 129, 0.24), 0 0 0 1px rgba(52, 211, 153, 0.28); }
+        50% { box-shadow: 0 22px 46px -12px rgba(16, 185, 129, 0.42), 0 0 24px -6px rgba(168, 85, 247, 0.30); }
+    }
+    .ns-dc-float-a {
+        animation: nsDcFloatA 5.2s ease-in-out infinite, nsDcGlowAmber 4.4s ease-in-out infinite;
+        will-change: transform;
+    }
+    .ns-dc-float-b {
+        animation: nsDcFloatB 5.8s ease-in-out infinite, nsDcGlowEmerald 4.8s ease-in-out infinite;
+        will-change: transform;
+    }
+    .ns-dc-hud {
+        animation: nsDcHudFloat 3.8s ease-in-out infinite;
+        background: linear-gradient(145deg, rgba(6, 13, 30, 0.92), rgba(15, 27, 53, 0.78));
+        backdrop-filter: blur(12px);
     }
     .ns-dc-card {
         position: relative;
-        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: border-color 0.3s ease, filter 0.3s ease;
     }
-    .ns-dc-card:hover {
-        transform: translateY(-6px);
+    .ns-dc-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 45%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+        pointer-events: none;
+        animation: nsDcShimmer 5.5s ease-in-out infinite;
     }
-    .ns-dc-firebase:hover {
-        border-color: rgba(251, 191, 36, 0.55);
-        box-shadow: 0 18px 42px -14px rgba(245, 158, 11, 0.28), 0 0 24px -8px rgba(56, 189, 248, 0.22);
+    .ns-dc-track {
+        position: relative;
+        height: 4px;
+        border-radius: 9999px;
+        overflow: hidden;
+        background: rgba(30, 41, 59, 0.9);
     }
-    .ns-dc-supabase:hover {
-        border-color: rgba(52, 211, 153, 0.55);
-        box-shadow: 0 18px 42px -14px rgba(16, 185, 129, 0.28), 0 0 24px -8px rgba(168, 85, 247, 0.24);
+    .ns-dc-orb {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 26px;
+        height: 4px;
+        border-radius: 9999px;
+        animation: nsDcPacketMove var(--spd, 2s) linear infinite;
+    }
+    .ns-dc-orb-2 {
+        animation-delay: calc(var(--spd, 2s) * -0.5);
+    }
+    .ns-dc-orb-amber {
+        background: linear-gradient(90deg, transparent, #FBBF24, #38BDF8);
+        box-shadow: 0 0 12px #F59E0B, 0 0 18px #38BDF8;
+    }
+    .ns-dc-orb-emerald {
+        background: linear-gradient(90deg, transparent, #34D399, #A855F7);
+        box-shadow: 0 0 12px #10B981, 0 0 18px #A855F7;
+    }
+    .ns-dc-wave-bar {
+        width: 3px;
+        border-radius: 9999px;
+        transform-origin: center;
+        animation: nsDcWave 1.15s ease-in-out infinite;
+    }
+    .ns-dc-burst .ns-dc-orb {
+        --spd: 0.75s;
+    }
+    .ns-dc-flash-amber {
+        border-color: rgba(251, 191, 36, 0.95) !important;
+        filter: brightness(1.12);
+    }
+    .ns-dc-flash-emerald {
+        border-color: rgba(52, 211, 153, 0.95) !important;
+        filter: brightness(1.12);
     }
 </style>
 
@@ -805,16 +886,19 @@
     <!-- DUAL-CLOUD SERVER ARCHITECTURE SHOWCASE -->
     <section id="dual-cloud" class="py-24 relative bg-darkNavy/55 border-t border-slate-800/80 cyber-grid overflow-hidden">
         <!-- Soft Ambient Color Glows -->
-        <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-amber-500/10 blur-3xl"></div>
-        <div class="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-amber-500/15 blur-3xl animate-pulse"></div>
+        <div class="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-emerald-500/15 blur-3xl animate-pulse"></div>
         <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-purple-600/10 blur-3xl"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <!-- Section Header -->
-            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/15 via-electricCyan/15 to-emerald-500/15 border border-electricCyan/35 text-xs font-bold text-electricCyan mb-4">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span>Dual-Cloud Engine &bull; Zero-Lag Split Architecture</span>
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/15 via-electricCyan/15 to-emerald-500/15 border border-electricCyan/40 text-xs font-bold text-electricCyan mb-4 shadow-lg shadow-electricCyan/10">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                    </span>
+                    <span>Dual-Cloud Engine &bull; Live Floating Split Architecture</span>
                 </div>
                 <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white leading-tight">
                     <span class="bg-gradient-to-r from-amber-300 via-electricCyan to-emerald-400 bg-clip-text text-transparent">Duto High-Speed Server</span>, Ekshathe Nirbhorjoggo Surakkha
@@ -824,51 +908,82 @@
                 </p>
             </div>
 
-            <!-- Live Animated Data Flow Pipeline -->
-            <div class="glass-card rounded-2xl p-4 sm:p-5 border border-slate-700/70 mb-10 reveal">
-                <div class="grid grid-cols-1 md:grid-cols-11 gap-3 items-center text-center">
-                    <div class="md:col-span-3 flex items-center justify-center md:justify-start gap-3 bg-slate-900/80 border border-electricCyan/30 rounded-xl px-4 py-3">
-                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-royalBlue to-electricCyan flex items-center justify-center text-white shadow-lg shadow-electricCyan/25 shrink-0">
-                            <i class="fa-solid fa-mobile-screen-button text-base"></i>
+            <!-- Live Animated Data-Packet Pipeline Hub -->
+            <div id="nsDcPipeline" class="glass-card rounded-2xl p-4 sm:p-6 border border-electricCyan/30 mb-12 reveal shadow-xl shadow-electricCyan/10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                    <!-- Source App Node -->
+                    <div class="lg:col-span-3 flex items-center justify-between lg:justify-start gap-3 bg-slate-900/90 border border-electricCyan/40 rounded-xl px-4 py-3 shadow-inner">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-royalBlue to-electricCyan flex items-center justify-center text-white shadow-lg shadow-electricCyan/30 shrink-0">
+                                <i class="fa-solid fa-mobile-screen-button text-base"></i>
+                            </div>
+                            <div class="text-left">
+                                <div class="text-xs font-extrabold text-white">Nari Suraksha App</div>
+                                <div class="text-[11px] text-electricCyan font-semibold">Dual Auto-Router</div>
+                            </div>
                         </div>
-                        <div class="text-left">
-                            <div class="text-xs font-extrabold text-white">Nari Suraksha App</div>
-                            <div class="text-[11px] text-electricCyan font-medium">Smart Auto-Router</div>
+                        <button id="nsDcDemoBtn" type="button" class="lg:hidden px-3 py-1.5 rounded-lg text-[11px] font-bold text-white bg-gradient-to-r from-royalBlue to-electricCyan shadow-md shadow-electricCyan/30 active:scale-95 transition">
+                            <i class="fa-solid fa-bolt mr-1"></i>Test Sync
+                        </button>
+                    </div>
+
+                    <!-- Dual Animated Light-Packet Tracks -->
+                    <div class="lg:col-span-5 space-y-3 px-1">
+                        <div>
+                            <div class="flex items-center justify-between text-[10px] font-bold mb-1">
+                                <span class="text-amber-300"><i class="fa-solid fa-location-dot mr-1"></i>Telemetry Stream (GPS + Battery)</span>
+                                <span id="nsDcStreamSpeed" class="text-electricCyan font-mono">38 ms</span>
+                            </div>
+                            <div class="ns-dc-track">
+                                <span class="ns-dc-orb ns-dc-orb-amber" style="--spd: 1.7s;"></span>
+                                <span class="ns-dc-orb ns-dc-orb-amber ns-dc-orb-2" style="--spd: 1.7s;"></span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between text-[10px] font-bold mb-1">
+                                <span class="text-emerald-300"><i class="fa-solid fa-microphone-lines mr-1"></i>Audio Binary Stream (.m4a 48kHz)</span>
+                                <span class="text-purple-300 font-mono">ENCRYPTED</span>
+                            </div>
+                            <div class="ns-dc-track">
+                                <span class="ns-dc-orb ns-dc-orb-emerald" style="--spd: 2.1s;"></span>
+                                <span class="ns-dc-orb ns-dc-orb-emerald ns-dc-orb-2" style="--spd: 2.1s;"></span>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="md:col-span-2 flex flex-col items-center justify-center py-1">
-                        <div class="w-full ns-dc-flow-line rounded-full"></div>
-                        <span class="mt-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Dual Sync</span>
-                    </div>
-
-                    <div class="md:col-span-3 flex items-center justify-center gap-2.5 bg-amber-500/10 border border-amber-400/35 rounded-xl px-3.5 py-2.5">
-                        <i class="fa-solid fa-bolt text-amber-400 text-sm"></i>
-                        <div class="text-left">
-                            <div class="text-xs font-bold text-amber-200">Firebase Realtime</div>
-                            <div class="text-[10px] text-slate-400">GPS &bull; Battery &bull; Status</div>
+                    <!-- Right Destination Nodes + Desktop Test Button -->
+                    <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-2.5">
+                        <div class="flex-1 flex items-center gap-2 bg-amber-500/12 border border-amber-400/40 rounded-xl px-3 py-2">
+                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping shrink-0"></span>
+                            <div class="text-left min-w-0">
+                                <div class="text-[11px] font-bold text-amber-200 truncate">Firebase RTDB</div>
+                                <div class="text-[10px] text-slate-400 truncate">Live Status</div>
+                            </div>
                         </div>
-                    </div>
-
-                    <div class="md:col-span-3 flex items-center justify-center gap-2.5 bg-emerald-500/10 border border-emerald-400/35 rounded-xl px-3.5 py-2.5">
-                        <i class="fa-solid fa-vault text-emerald-400 text-sm"></i>
-                        <div class="text-left">
-                            <div class="text-xs font-bold text-emerald-200">Supabase Vault</div>
-                            <div class="text-[10px] text-slate-400">48kHz .m4a Audio Files</div>
+                        <div class="flex-1 flex items-center gap-2 bg-emerald-500/12 border border-emerald-400/40 rounded-xl px-3 py-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
+                            <div class="text-left min-w-0">
+                                <div class="text-[11px] font-bold text-emerald-200 truncate">Supabase Vault</div>
+                                <div class="text-[10px] text-slate-400 truncate">Audio Binary</div>
+                            </div>
                         </div>
+                        <button id="nsDcDemoBtnDesktop" type="button" class="hidden lg:inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-[11px] font-bold text-white bg-gradient-to-r from-royalBlue via-electricCyan to-emerald-500 shadow-lg shadow-electricCyan/25 hover:brightness-110 active:scale-95 transition shrink-0">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span id="nsDcBtnLabel">Test Sync</span>
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Two Main Server Cards -->
-            <div class="grid lg:grid-cols-2 gap-7">
+            <!-- Two Floating 3D Server Windows -->
+            <div class="grid lg:grid-cols-2 gap-8 items-stretch">
                 <!-- Server 1: Firebase Realtime Database -->
-                <div class="glass-card ns-dc-card ns-dc-firebase rounded-2xl p-6 sm:p-8 border border-amber-400/30 overflow-hidden reveal">
-                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 via-orange-500 to-electricCyan"></div>
+                <div id="nsDcFirebaseCard" class="glass-card ns-dc-card ns-dc-float-a rounded-2xl p-6 sm:p-8 border border-amber-400/40 overflow-hidden reveal">
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-400 via-orange-500 to-electricCyan"></div>
 
-                    <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+                    <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
                         <div class="flex items-center gap-4">
-                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center text-white shadow-lg shadow-amber-500/30 shrink-0">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center text-white shadow-lg shadow-amber-500/35 shrink-0">
                                 <i class="fa-solid fa-fire-flame-curved text-2xl"></i>
                             </div>
                             <div>
@@ -876,13 +991,40 @@
                                 <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-white">Firebase Realtime Cloud</h3>
                             </div>
                         </div>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/35">
-                            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/40">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
                             Active Sync
                         </span>
                     </div>
 
-                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                    <!-- Floating Mini Telemetry Window -->
+                    <div class="ns-dc-hud rounded-xl border border-amber-400/35 p-3.5 mb-5 shadow-lg shadow-amber-500/10">
+                        <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-800/90">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                                <span class="ml-1.5 text-[10px] font-mono text-amber-300 font-semibold">live_telemetry.json</span>
+                            </div>
+                            <span id="nsDcFbStatus" class="text-[10px] font-mono text-emerald-400 font-bold">200 OK &bull; SYNCED</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="bg-slate-950/70 rounded-lg p-2 border border-slate-800">
+                                <div class="text-[9px] uppercase tracking-wider text-slate-400">Ping Count</div>
+                                <div id="nsDcPingCount" class="text-sm font-extrabold font-mono text-amber-300 mt-0.5">#14</div>
+                            </div>
+                            <div class="bg-slate-950/70 rounded-lg p-2 border border-slate-800">
+                                <div class="text-[9px] uppercase tracking-wider text-slate-400">Battery</div>
+                                <div id="nsDcBattery" class="text-sm font-extrabold font-mono text-electricCyan mt-0.5">86%</div>
+                            </div>
+                            <div class="bg-slate-950/70 rounded-lg p-2 border border-slate-800">
+                                <div class="text-[9px] uppercase tracking-wider text-slate-400">GPS Link</div>
+                                <div class="text-xs font-extrabold font-mono text-emerald-400 mt-1">LIVE ✓</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-300 text-sm leading-relaxed mb-5">
                         SOS chalu howamatro millisecond-er bhetore phone-er live location, battery percentage ar emergency ping status realtime-e sync kore.
                     </p>
 
@@ -925,12 +1067,12 @@
                 </div>
 
                 <!-- Server 2: Supabase Encrypted Audio Vault -->
-                <div class="glass-card ns-dc-card ns-dc-supabase rounded-2xl p-6 sm:p-8 border border-emerald-400/30 overflow-hidden reveal">
-                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 via-teal-400 to-purple-500"></div>
+                <div id="nsDcSupabaseCard" class="glass-card ns-dc-card ns-dc-float-b rounded-2xl p-6 sm:p-8 border border-emerald-400/40 overflow-hidden reveal">
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-400 via-teal-400 to-purple-500"></div>
 
-                    <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+                    <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
                         <div class="flex items-center gap-4">
-                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/30 shrink-0">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/35 shrink-0">
                                 <i class="fa-solid fa-wave-square text-2xl"></i>
                             </div>
                             <div>
@@ -938,13 +1080,46 @@
                                 <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-white">Supabase Object Storage</h3>
                             </div>
                         </div>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/40">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
                             Vault Locked
                         </span>
                     </div>
 
-                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                    <!-- Floating Mini Audio Vault Window -->
+                    <div class="ns-dc-hud rounded-xl border border-emerald-400/35 p-3.5 mb-5 shadow-lg shadow-emerald-500/10">
+                        <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-800/90">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                                <span class="text-[10px] font-mono text-emerald-300 font-semibold truncate">SOS_REC_LIVE.m4a &bull; 48kHz</span>
+                            </div>
+                            <span id="nsDcSbStatus" class="text-[10px] font-mono text-purple-300 font-bold shrink-0"><i class="fa-solid fa-lock mr-1"></i>WRITE-ONLY</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-3">
+                            <!-- Live Animated Equalizer Waveform -->
+                            <div class="flex items-center gap-1 h-7 px-2 bg-slate-950/75 rounded-lg border border-slate-800 shrink-0">
+                                <span class="ns-dc-wave-bar h-5 bg-emerald-400" style="animation-delay: 0.0s;"></span>
+                                <span class="ns-dc-wave-bar h-6 bg-teal-400" style="animation-delay: 0.15s;"></span>
+                                <span class="ns-dc-wave-bar h-4 bg-electricCyan" style="animation-delay: 0.3s;"></span>
+                                <span class="ns-dc-wave-bar h-6 bg-purple-400" style="animation-delay: 0.45s;"></span>
+                                <span class="ns-dc-wave-bar h-5 bg-emerald-400" style="animation-delay: 0.6s;"></span>
+                                <span class="ns-dc-wave-bar h-6 bg-teal-300" style="animation-delay: 0.2s;"></span>
+                                <span class="ns-dc-wave-bar h-4 bg-purple-400" style="animation-delay: 0.5s;"></span>
+                            </div>
+                            <!-- Live Upload Progress Bar -->
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between text-[10px] font-mono mb-1">
+                                    <span class="text-slate-300">Binary Vault Sync</span>
+                                    <span id="nsDcUploadPct" class="text-emerald-300 font-bold">100% ✓</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
+                                    <div id="nsDcUploadBar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-teal-400 to-purple-500 transition-all duration-300" style="width: 100%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-300 text-sm leading-relaxed mb-5">
                         SOS cholakalin record howa 48kHz high-quality <code class="text-emerald-300 font-mono text-xs">.m4a</code> audio proman shorashori dedicated cloud vault-e surakkhito bhabe joma hoy.
                     </p>
 
@@ -988,8 +1163,8 @@
             </div>
 
             <!-- Bottom 3 Colorful Highlight Pills -->
-            <div class="mt-8 grid sm:grid-cols-3 gap-4 reveal">
-                <div class="glass-card rounded-xl p-4 border border-electricCyan/25 flex items-center gap-3.5">
+            <div class="mt-10 grid sm:grid-cols-3 gap-4 reveal">
+                <div class="glass-card rounded-xl p-4 border border-electricCyan/30 flex items-center gap-3.5 hover:-translate-y-1 transition-transform">
                     <div class="w-10 h-10 rounded-xl bg-electricCyan/15 text-electricCyan flex items-center justify-center shrink-0">
                         <i class="fa-solid fa-rocket"></i>
                     </div>
@@ -998,7 +1173,7 @@
                         <div class="text-[11px] text-slate-400">Heavy audio alada server-e thakay GPS update thake super fast.</div>
                     </div>
                 </div>
-                <div class="glass-card rounded-xl p-4 border border-purple-400/25 flex items-center gap-3.5">
+                <div class="glass-card rounded-xl p-4 border border-purple-400/30 flex items-center gap-3.5 hover:-translate-y-1 transition-transform">
                     <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0">
                         <i class="fa-solid fa-user-shield"></i>
                     </div>
@@ -1007,7 +1182,7 @@
                         <div class="text-[11px] text-slate-400">Kono email ba account charai anonymous Device ID-te backup.</div>
                     </div>
                 </div>
-                <div class="glass-card rounded-xl p-4 border border-emerald-400/25 flex items-center gap-3.5">
+                <div class="glass-card rounded-xl p-4 border border-emerald-400/30 flex items-center gap-3.5 hover:-translate-y-1 transition-transform">
                     <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
                         <i class="fa-solid fa-circle-check"></i>
                     </div>
@@ -1730,6 +1905,69 @@
   });
 </script>
 
+<script id="ns-dual-cloud-script">
+(function() {
+    var pingEl = document.getElementById('nsDcPingCount');
+    var speedEl = document.getElementById('nsDcStreamSpeed');
+    var fbStatus = document.getElementById('nsDcFbStatus');
+    var sbStatus = document.getElementById('nsDcSbStatus');
+    var uploadPct = document.getElementById('nsDcUploadPct');
+    var uploadBar = document.getElementById('nsDcUploadBar');
+    var pipeline = document.getElementById('nsDcPipeline');
+    var fbCard = document.getElementById('nsDcFirebaseCard');
+    var sbCard = document.getElementById('nsDcSupabaseCard');
+    var btnMob = document.getElementById('nsDcDemoBtn');
+    var btnDesk = document.getElementById('nsDcDemoBtnDesktop');
+
+    var ping = 14;
+    var syncing = false;
+
+    setInterval(function() {
+        if (syncing) return;
+        var ms = 31 + Math.floor(Math.random() * 16);
+        if (speedEl) speedEl.textContent = ms + ' ms';
+    }, 2400);
+
+    function runLiveSyncBurst() {
+        if (syncing) return;
+        syncing = true;
+        ping += 1;
+        if (pipeline) pipeline.classList.add('ns-dc-burst');
+        if (fbCard) fbCard.classList.add('ns-dc-flash-amber');
+        if (fbStatus) fbStatus.textContent = 'SYNCING GPS...';
+        if (sbStatus) sbStatus.innerHTML = '<i class="fa-solid fa-cloud-arrow-up mr-1"></i>UPLOADING...';
+        if (uploadBar) uploadBar.style.width = '18%';
+        if (uploadPct) uploadPct.textContent = '18%';
+
+        setTimeout(function() {
+            if (pingEl) pingEl.textContent = '#' + ping;
+            if (speedEl) speedEl.textContent = '29 ms';
+            if (fbStatus) fbStatus.textContent = '200 OK • SYNCED';
+            if (fbCard) fbCard.classList.remove('ns-dc-flash-amber');
+            if (sbCard) sbCard.classList.add('ns-dc-flash-emerald');
+            if (uploadBar) uploadBar.style.width = '68%';
+            if (uploadPct) uploadPct.textContent = '68%';
+        }, 650);
+
+        setTimeout(function() {
+            if (uploadBar) uploadBar.style.width = '100%';
+            if (uploadPct) uploadPct.textContent = '100% ✓';
+            if (sbStatus) sbStatus.innerHTML = '<i class="fa-solid fa-lock mr-1"></i>VAULT LOCKED';
+        }, 1450);
+
+        setTimeout(function() {
+            if (pipeline) pipeline.classList.remove('ns-dc-burst');
+            if (sbCard) sbCard.classList.remove('ns-dc-flash-emerald');
+            syncing = false;
+        }, 2100);
+    }
+
+    if (btnMob) btnMob.addEventListener('click', runLiveSyncBurst);
+    if (btnDesk) btnDesk.addEventListener('click', runLiveSyncBurst);
+    if (fbCard) fbCard.addEventListener('click', runLiveSyncBurst);
+    if (sbCard) sbCard.addEventListener('click', runLiveSyncBurst);
+})();
+</script>
 </body>
 </html>
 
