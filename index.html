@@ -268,6 +268,61 @@
   }
 </style>
 
+<style>
+  .ns-updates-section {
+    max-width: 960px;
+    margin: 40px auto;
+    padding: 32px 20px;
+    background: linear-gradient(135deg, #fff5f7 0%, #ffffff 100%);
+    border: 1px solid #ffe4e6;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(225, 29, 72, 0.06);
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: #1f2937;
+  }
+  .ns-updates-header { text-align: center; margin-bottom: 28px; }
+  .ns-badge {
+    display: inline-block;
+    background: #ffe4e6;
+    color: #be123c;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .ns-updates-header h2 { margin: 0 0 8px; font-size: 26px; color: #111827; }
+  .ns-updates-header p { margin: 0; font-size: 15px; color: #4b5563; }
+  .ns-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+  }
+  .ns-card {
+    background: #ffffff;
+    border: 1px solid #f3f4f6;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .ns-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(225, 29, 72, 0.08);
+  }
+  .ns-card-icon { font-size: 28px; margin-bottom: 12px; display: inline-block; }
+  .ns-card h3 { margin: 0 0 8px; font-size: 18px; color: #9f1239; }
+  .ns-card p { margin: 0; font-size: 14.5px; line-height: 1.6; color: #4b5563; }
+  .ns-dev-footer {
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px dashed #fecdd3;
+    text-align: center;
+    font-size: 14px;
+    color: #6b5563;
+  }
+  .ns-dev-footer strong { color: #111827; }
+</style>
 </head>
 <body class="text-slate-100 font-sans antialiased selection:bg-electricCyan selection:text-deepBlue">
 
@@ -865,7 +920,34 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="bg-deepBlue border-t border-slate-800/90 py-12">
+    <section class="ns-updates-section" id="whats-new">
+  <div class="ns-updates-header">
+    <span class="ns-badge">✨ সর্বশেষ আপডেট</span>
+    <h2>নারী সুরক্ষা এখন আরও দ্রুত ও নিরাপদ</h2>
+    <p>আপনার নিরাপত্তা ও স্বাচ্ছন্দ্যের কথা ভেবে অ্যাপটিতে যুক্ত হয়েছে নতুন কিছু উন্নতি</p>
+  </div>
+  <div class="ns-cards-grid">
+    <div class="ns-card">
+      <span class="ns-card-icon">🚀</span>
+      <h3>নতুন ও মসৃণ অভিজ্ঞতা</h3>
+      <p>নতুন কাস্টম ওয়েলকাম স্ক্রিন এবং উন্নত পারফরম্যান্সের কারণে অ্যাপটি এখন আগের চেয়ে অনেক দ্রুত ও সহজে ব্যবহার করা যায়।</p>
+    </div>
+    <div class="ns-card">
+      <span class="ns-card-icon">🔋</span>
+      <h3>ব্যাটারি-বান্ধব সুরক্ষা</h3>
+      <p>জরুরি সময়ে ফোনের চার্জ যেন দ্রুত শেষ না হয়ে যায়, সেজন্য অ্যাপের ব্যাটারি ব্যবহারকে আরও সাশ্রয়ী করা হয়েছে।</p>
+    </div>
+    <div class="ns-card">
+      <span class="ns-card-icon">🛡️</span>
+      <h3>গোপনীয়তা ও স্মার্ট সাপোর্ট</h3>
+      <p>ব্যবহারকারীর ব্যক্তিগত তথ্য সম্পূর্ণ সুরক্ষিত রেখেই অ্যাপের যেকোনো প্রযুক্তিগত ত্রুটি দ্রুত শনাক্ত ও সমাধানের ব্যবস্থা রাখা হয়েছে।</p>
+    </div>
+  </div>
+  <div class="ns-dev-footer">
+    ডেভেলপমেন্ট ও পরিচালনায়: <strong>স্নেহাশিস সেনগুপ্ত</strong> • সর্বদা আপনার সুরক্ষায় পাশে
+  </div>
+</section>
+<footer class="bg-deepBlue border-t border-slate-800/90 py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
 
             <div class="space-y-2">
