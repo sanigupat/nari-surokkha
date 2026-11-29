@@ -270,58 +270,62 @@
 
 <style>
   .ns-updates-section {
+    box-sizing: border-box;
+    width: calc(100% - 32px);
     max-width: 960px;
     margin: 40px auto;
-    padding: 32px 20px;
-    background: linear-gradient(135deg, #fff5f7 0%, #ffffff 100%);
-    border: 1px solid #ffe4e6;
+    padding: 36px 24px;
+    background: linear-gradient(145deg, #0d1629 0%, #09101f 100%);
+    border: 1px solid rgba(56, 189, 248, 0.22);
     border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(225, 29, 72, 0.06);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-    color: #1f2937;
+    color: #e2e8f0;
   }
   .ns-updates-header { text-align: center; margin-bottom: 28px; }
   .ns-badge {
     display: inline-block;
-    background: #ffe4e6;
-    color: #be123c;
-    font-size: 13px;
-    font-weight: 600;
+    background: rgba(14, 165, 233, 0.14);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
     padding: 6px 14px;
     border-radius: 999px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
   }
-  .ns-updates-header h2 { margin: 0 0 8px; font-size: 26px; color: #111827; }
-  .ns-updates-header p { margin: 0; font-size: 15px; color: #4b5563; }
+  .ns-updates-header h2 { margin: 0 0 8px; font-size: 26px; color: #ffffff; }
+  .ns-updates-header p { margin: 0; font-size: 14.5px; color: #94a3b8; }
   .ns-cards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 18px;
   }
   .ns-card {
-    background: #ffffff;
-    border: 1px solid #f3f4f6;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(56, 189, 248, 0.16);
     border-radius: 16px;
     padding: 22px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s ease, border-color 0.2s ease;
   }
   .ns-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(225, 29, 72, 0.08);
+    border-color: rgba(56, 189, 248, 0.45);
   }
-  .ns-card-icon { font-size: 28px; margin-bottom: 12px; display: inline-block; }
-  .ns-card h3 { margin: 0 0 8px; font-size: 18px; color: #9f1239; }
-  .ns-card p { margin: 0; font-size: 14.5px; line-height: 1.6; color: #4b5563; }
+  .ns-card-icon { font-size: 24px; margin-bottom: 12px; display: inline-block; }
+  .ns-card h3 { margin: 0 0 8px; font-size: 17px; color: #f8fafc; }
+  .ns-card p { margin: 0; font-size: 13.5px; line-height: 1.6; color: #94a3b8; }
   .ns-dev-footer {
     margin-top: 26px;
-    padding-top: 18px;
-    border-top: 1px dashed #fecdd3;
+    padding-top: 16px;
+    border-top: 1px solid rgba(148, 163, 184, 0.15);
     text-align: center;
-    font-size: 14px;
-    color: #6b5563;
+    font-size: 13px;
+    color: #94a3b8;
   }
-  .ns-dev-footer strong { color: #111827; }
+  .ns-dev-footer strong { color: #38bdf8; }
 </style>
 </head>
 <body class="text-slate-100 font-sans antialiased selection:bg-electricCyan selection:text-deepBlue">
@@ -922,29 +926,29 @@
     <!-- FOOTER -->
     <section class="ns-updates-section" id="whats-new">
   <div class="ns-updates-header">
-    <span class="ns-badge">✨ সর্বশেষ আপডেট</span>
-    <h2>নারী সুরক্ষা এখন আরও দ্রুত ও নিরাপদ</h2>
-    <p>আপনার নিরাপত্তা ও স্বাচ্ছন্দ্যের কথা ভেবে অ্যাপটিতে যুক্ত হয়েছে নতুন কিছু উন্নতি</p>
+    <span class="ns-badge">✨ What's New • v4.0</span>
+    <h2>What's New in Nari Suraksha</h2>
+    <p>Notun version-e apnar nirapotta o smooth experience-er jonno ja ja update kora hoyeche:</p>
   </div>
   <div class="ns-cards-grid">
     <div class="ns-card">
       <span class="ns-card-icon">🚀</span>
-      <h3>নতুন ও মসৃণ অভিজ্ঞতা</h3>
-      <p>নতুন কাস্টম ওয়েলকাম স্ক্রিন এবং উন্নত পারফরম্যান্সের কারণে অ্যাপটি এখন আগের চেয়ে অনেক দ্রুত ও সহজে ব্যবহার করা যায়।</p>
+      <h3>Custom Splash Screen &amp; Fast Speed</h3>
+      <p>Notun custom welcome screen ar unnoto performance-er karone app-ti ekhon ager cheye onek druto open hoy o smooth chole.</p>
     </div>
     <div class="ns-card">
       <span class="ns-card-icon">🔋</span>
-      <h3>ব্যাটারি-বান্ধব সুরক্ষা</h3>
-      <p>জরুরি সময়ে ফোনের চার্জ যেন দ্রুত শেষ না হয়ে যায়, সেজন্য অ্যাপের ব্যাটারি ব্যবহারকে আরও সাশ্রয়ী করা হয়েছে।</p>
+      <h3>Better Battery Optimization</h3>
+      <p>Joruri shomoye phone-er charge jeno beshi na khoroch hoy, shejonno background battery usage aro komano hoyeche.</p>
     </div>
     <div class="ns-card">
       <span class="ns-card-icon">🛡️</span>
-      <h3>গোপনীয়তা ও স্মার্ট সাপোর্ট</h3>
-      <p>ব্যবহারকারীর ব্যক্তিগত তথ্য সম্পূর্ণ সুরক্ষিত রেখেই অ্যাপের যেকোনো প্রযুক্তিগত ত্রুটি দ্রুত শনাক্ত ও সমাধানের ব্যবস্থা রাখা হয়েছে।</p>
+      <h3>Privacy &amp; Smart Health Monitoring</h3>
+      <p>Apnar personal data shompurno gopon rekhei automated health monitoring-er madhyome app-er technical error druto fix korar byabostha ache.</p>
     </div>
   </div>
   <div class="ns-dev-footer">
-    ডেভেলপমেন্ট ও পরিচালনায়: <strong>স্নেহাশিস সেনগুপ্ত</strong> • সর্বদা আপনার সুরক্ষায় পাশে
+    Official Version v4.0 • Developed by <strong>Snehasis Sengupta</strong>
   </div>
 </section>
 <footer class="bg-deepBlue border-t border-slate-800/90 py-12">
