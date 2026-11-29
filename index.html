@@ -327,6 +327,35 @@
   }
   .ns-dev-footer strong { color: #38bdf8; }
 </style>
+
+<style id="ns-dual-cloud-style">
+    @keyframes nsFlowMove {
+        0% { background-position: 0% 50%; }
+        100% { background-position: 200% 50%; }
+    }
+    .ns-dc-flow-line {
+        height: 2px;
+        background: linear-gradient(90deg, rgba(56,189,248,0.15), #38BDF8, #F59E0B, #10B981, #A855F7, rgba(56,189,248,0.15));
+        background-size: 200% 100%;
+        animation: nsFlowMove 3.2s linear infinite;
+    }
+    .ns-dc-card {
+        position: relative;
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .ns-dc-card:hover {
+        transform: translateY(-6px);
+    }
+    .ns-dc-firebase:hover {
+        border-color: rgba(251, 191, 36, 0.55);
+        box-shadow: 0 18px 42px -14px rgba(245, 158, 11, 0.28), 0 0 24px -8px rgba(56, 189, 248, 0.22);
+    }
+    .ns-dc-supabase:hover {
+        border-color: rgba(52, 211, 153, 0.55);
+        box-shadow: 0 18px 42px -14px rgba(16, 185, 129, 0.28), 0 0 24px -8px rgba(168, 85, 247, 0.24);
+    }
+</style>
+
 </head>
 <body class="text-slate-100 font-sans antialiased selection:bg-electricCyan selection:text-deepBlue">
 
@@ -348,6 +377,7 @@
             <nav class="hidden lg:flex items-center gap-7 font-medium text-sm text-slate-300">
                 <a href="#home" class="hover:text-electricCyan transition-colors">Home</a>
                 <a href="#howitworks" class="hover:text-electricCyan transition-colors">Kibhabe Kaj Kore</a>
+                <a href="#dual-cloud" class="hover:text-electricCyan transition-colors">Dual-Cloud</a>
                 <a href="#features" class="hover:text-electricCyan transition-colors">11-ti Module</a>
                 <a href="#permissions" class="hover:text-electricCyan transition-colors">Permission</a>
                 <a href="#faq" class="hover:text-electricCyan transition-colors">Proshno o Uttor</a>
@@ -771,6 +801,225 @@
         </div>
     </section>
 
+    
+    <!-- DUAL-CLOUD SERVER ARCHITECTURE SHOWCASE -->
+    <section id="dual-cloud" class="py-24 relative bg-darkNavy/55 border-t border-slate-800/80 cyber-grid overflow-hidden">
+        <!-- Soft Ambient Color Glows -->
+        <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-amber-500/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-purple-600/10 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/15 via-electricCyan/15 to-emerald-500/15 border border-electricCyan/35 text-xs font-bold text-electricCyan mb-4">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span>Dual-Cloud Engine &bull; Zero-Lag Split Architecture</span>
+                </div>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white leading-tight">
+                    <span class="bg-gradient-to-r from-amber-300 via-electricCyan to-emerald-400 bg-clip-text text-transparent">Duto High-Speed Server</span>, Ekshathe Nirbhorjoggo Surakkha
+                </h2>
+                <p class="mt-4 text-slate-400 text-sm sm:text-base leading-relaxed">
+                    Live GPS telemetry ar heavy 48kHz audio proman duto alada cloud server-e bhag kore deway app chole aro druto, database kokhono slow hoy na, ar apnar proman thake 100% surakkhito.
+                </p>
+            </div>
+
+            <!-- Live Animated Data Flow Pipeline -->
+            <div class="glass-card rounded-2xl p-4 sm:p-5 border border-slate-700/70 mb-10 reveal">
+                <div class="grid grid-cols-1 md:grid-cols-11 gap-3 items-center text-center">
+                    <div class="md:col-span-3 flex items-center justify-center md:justify-start gap-3 bg-slate-900/80 border border-electricCyan/30 rounded-xl px-4 py-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-royalBlue to-electricCyan flex items-center justify-center text-white shadow-lg shadow-electricCyan/25 shrink-0">
+                            <i class="fa-solid fa-mobile-screen-button text-base"></i>
+                        </div>
+                        <div class="text-left">
+                            <div class="text-xs font-extrabold text-white">Nari Suraksha App</div>
+                            <div class="text-[11px] text-electricCyan font-medium">Smart Auto-Router</div>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-2 flex flex-col items-center justify-center py-1">
+                        <div class="w-full ns-dc-flow-line rounded-full"></div>
+                        <span class="mt-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Dual Sync</span>
+                    </div>
+
+                    <div class="md:col-span-3 flex items-center justify-center gap-2.5 bg-amber-500/10 border border-amber-400/35 rounded-xl px-3.5 py-2.5">
+                        <i class="fa-solid fa-bolt text-amber-400 text-sm"></i>
+                        <div class="text-left">
+                            <div class="text-xs font-bold text-amber-200">Firebase Realtime</div>
+                            <div class="text-[10px] text-slate-400">GPS &bull; Battery &bull; Status</div>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-3 flex items-center justify-center gap-2.5 bg-emerald-500/10 border border-emerald-400/35 rounded-xl px-3.5 py-2.5">
+                        <i class="fa-solid fa-vault text-emerald-400 text-sm"></i>
+                        <div class="text-left">
+                            <div class="text-xs font-bold text-emerald-200">Supabase Vault</div>
+                            <div class="text-[10px] text-slate-400">48kHz .m4a Audio Files</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two Main Server Cards -->
+            <div class="grid lg:grid-cols-2 gap-7">
+                <!-- Server 1: Firebase Realtime Database -->
+                <div class="glass-card ns-dc-card ns-dc-firebase rounded-2xl p-6 sm:p-8 border border-amber-400/30 overflow-hidden reveal">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 via-orange-500 to-electricCyan"></div>
+
+                    <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center text-white shadow-lg shadow-amber-500/30 shrink-0">
+                                <i class="fa-solid fa-fire-flame-curved text-2xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Server 01 &bull; Live Telemetry</div>
+                                <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-white">Firebase Realtime Cloud</h3>
+                            </div>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/35">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                            Active Sync
+                        </span>
+                    </div>
+
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                        SOS chalu howamatro millisecond-er bhetore phone-er live location, battery percentage ar emergency ping status realtime-e sync kore.
+                    </p>
+
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-start gap-3 bg-slate-900/75 border border-slate-800/90 rounded-xl p-3.5">
+                            <span class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-location-crosshairs text-sm"></i>
+                            </span>
+                            <div>
+                                <div class="text-xs font-bold text-white">Instant GPS &amp; Ping Counter</div>
+                                <div class="text-xs text-slate-400 mt-0.5">Latitude, longitude, exact timestamp ar kotobar location ping hoyeche tar live record.</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3 bg-slate-900/75 border border-slate-800/90 rounded-xl p-3.5">
+                            <span class="w-8 h-8 rounded-lg bg-electricCyan/15 text-electricCyan flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-battery-three-quarters text-sm"></i>
+                            </span>
+                            <div>
+                                <div class="text-xs font-bold text-white">Battery % &amp; Trigger Reason</div>
+                                <div class="text-xs text-slate-400 mt-0.5">Shake SOS, manual tap na network drop — kon karone alert hoyeche o phone-er charge koto ta jana jay.</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3 bg-slate-900/75 border border-slate-800/90 rounded-xl p-3.5">
+                            <span class="w-8 h-8 rounded-lg bg-royalBlue/20 text-blue-300 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-list-check text-sm"></i>
+                            </span>
+                            <div>
+                                <div class="text-xs font-bold text-white">Lightweight Audio Index</div>
+                                <div class="text-xs text-slate-400 mt-0.5">Heavy audio file charai shudhu file name, size o upload time store hoy — tai database thake super fast.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                        <span class="text-amber-300 font-semibold"><i class="fa-solid fa-gauge-high mr-1.5"></i>Millisecond Latency</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-700/80">SDK + OkHttp Fallback</span>
+                    </div>
+                </div>
+
+                <!-- Server 2: Supabase Encrypted Audio Vault -->
+                <div class="glass-card ns-dc-card ns-dc-supabase rounded-2xl p-6 sm:p-8 border border-emerald-400/30 overflow-hidden reveal">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 via-teal-400 to-purple-500"></div>
+
+                    <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/30 shrink-0">
+                                <i class="fa-solid fa-wave-square text-2xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Server 02 &bull; Audio Evidence Vault</div>
+                                <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-white">Supabase Object Storage</h3>
+                            </div>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Vault Locked
+                        </span>
+                    </div>
+
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                        SOS cholakalin record howa 48kHz high-quality <code class="text-emerald-300 font-mono text-xs">.m4a</code> audio proman shorashori dedicated cloud vault-e surakkhito bhabe joma hoy.
+                    </p>
+
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-start gap-3 bg-slate-900/75 border border-slate-800/90 rounded-xl p-3.5">
+                            <span class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-cloud-arrow-up text-sm"></i>
+                            </span>
+                            <div>
+                                <div class="text-xs font-bold text-white">Direct Binary .m4a Upload</div>
+                                <div class="text-xs text-slate-400 mt-0.5">Base64 conversion-er jhamela charai shorashori original quality audio upload hoy, data khoroch kom lage.</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3 bg-slate-900/75 border border-slate-800/90 rounded-xl p-3.5">
+                            <span class="w-8 h-8 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-lock text-sm"></i>
+                            </span>
+                            <div>
+                                <div class="text-xs font-bold text-white">Write-Only Security Shield</div>
+                                <div class="text-xs text-slate-400 mt-0.5">Private bucket-e shudhu app theke upload allow kora — baire theke keu audio shunte, dekhte ba delete korte parbe na.</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3 bg-slate-900/75 border border-slate-800/90 rounded-xl p-3.5">
+                            <span class="w-8 h-8 rounded-lg bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-rotate text-sm"></i>
+                            </span>
+                            <div>
+                                <div class="text-xs font-bold text-white">Smart Queue &amp; Zero Duplicate</div>
+                                <div class="text-xs text-slate-400 mt-0.5">Device ID onujayi alada folder-e save hoy, ar ekbar upload hole shei file dwitiyobar upload kore na.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                        <span class="text-emerald-300 font-semibold"><i class="fa-solid fa-shield-halved mr-1.5"></i>Insert-Only RLS Policy</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-700/80">Per-Device Private Folder</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom 3 Colorful Highlight Pills -->
+            <div class="mt-8 grid sm:grid-cols-3 gap-4 reveal">
+                <div class="glass-card rounded-xl p-4 border border-electricCyan/25 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-electricCyan/15 text-electricCyan flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-white">Zero Database Lag</div>
+                        <div class="text-[11px] text-slate-400">Heavy audio alada server-e thakay GPS update thake super fast.</div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-xl p-4 border border-purple-400/25 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-white">Zero-Login Privacy</div>
+                        <div class="text-[11px] text-slate-400">Kono email ba account charai anonymous Device ID-te backup.</div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-xl p-4 border border-emerald-400/25 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-white">Tamper-Proof Evidence</div>
+                        <div class="text-[11px] text-slate-400">Phone theke audio delete korleo Supabase Vault-e proman thake.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- 11-TI CORE SECURITY MODULE (TRUE INTERACTIVE ACCORDION) -->
     <section id="features" class="py-24 bg-darkNavy/45 border-t border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1041,8 +1290,8 @@
                 icon: 'fa-cloud-arrow-up',
                 title: 'Zero-Login & Double Cloud Backup',
                 codeName: 'CloudBackupManager',
-                summary: 'Login charai gopon Device ID, emergency data sync ebong double-route backup system.',
-                details: 'Kono account charai protita phone-er alada permanent Device ID toiri hoy. Emergency location, battery ar audio cloud-e sync hoy. Prothom server fail korle direct backup route-e Double-Backup chesta kore ar eki audio duibar upload howa atkay.',
+                summary: 'Dual-Cloud Engine: Firebase-e live GPS telemetry ar Supabase private vault-e 48kHz audio backup.',
+                details: 'Kono account charai protita phone-er alada permanent Device ID toiri hoy. Live location, battery % ar audio metadata Firebase Realtime Database-e millisecond-e sync hoy, ar heavy 48kHz .m4a audio shorashori Supabase private write-only vault-e joma hoy. Eki audio duibar upload hoy na ebong phone theke delete korleo proman surakkhito thake.',
                 limit: 'Internet puro bondho thakle tatkhonik upload hoy na — tobe net phirlei baki audio automatic upload hoye jay.'
             },
             {
