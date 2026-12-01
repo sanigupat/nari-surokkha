@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>নারী সুরক্ষা — লাইভ ট্র্যাকিং</title>
+  <link rel="icon" type="image/jpeg" href="guardian-shield.jpg" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #8b5cf6;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .header {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--card); border: 1px solid var(--border);
+      padding: 14px 16px; border-radius: 16px;
+    }
+    .header img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; }
+    .header h1 { font-size: 1.15rem; font-weight: 700; }
+    .header .sub { font-size: 0.8rem; color: var(--muted); }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 16px; border-radius: 16px;
+    }
+    .card-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
+    .sos-banner {
+      padding: 16px; border-radius: 16px; font-weight: 700; text-align: center;
+      border: 1px solid transparent; display: none;
+    }
+    .sos-banner.active {
+      display: block; background: rgba(239, 68, 68, 0.18);
+      border-color: var(--red); color: #fecaca;
+      animation: pulse 1.5s infinite;
+    }
+    .sos-banner.safe {
+      display: block; background: rgba(34, 197, 94, 0.14);
+      border-color: var(--green); color: #bbf7d0;
+    }
+    .sos-banner.zone {
+      display: block; background: rgba(139, 92, 246, 0.16);
+      border-color: var(--accent); color: #ddd6fe;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    }
+    .btn {
+      width: 100%; border: none; border-radius: 12px; padding: 14px 16px;
+      font-size: 0.98rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-allow { background: var(--green); color: #052e16; }
+    .btn-connected { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid var(--green); }
+    .btn-maps { background: #2563eb; color: #fff; margin-top: 12px; }
+    .btn-small {
+      width: auto; padding: 7px 12px; font-size: 0.82rem; border-radius: 8px;
+      background: var(--accent); color: #fff;
+    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat {
+      background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border);
+      padding: 12px; border-radius: 12px;
+    }
+    .stat .label { font-size: 0.76rem; color: var(--muted); }
+    .stat .val { font-size: 1rem; font-weight: 700; margin-top: 2px; word-break: break-word; }
+    #map { height: 270px; width: 100%; border-radius: 12px; overflow: hidden; display: none; border: 1px solid var(--border); }
+    .empty-box {
+      padding: 18px; text-align: center; color: var(--muted);
+      background: rgba(15, 23, 42, 0.5); border-radius: 12px; font-size: 0.9rem;
+    }
+    .audio-list { display: flex; flex-direction: column; gap: 10px; }
+    .audio-item {
+      background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border);
+      padding: 12px; border-radius: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .audio-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .audio-meta { font-size: 0.82rem; color: var(--muted); }
+    audio { width: 100%; height: 38px; margin-top: 4px; }
+    .pill {
+      font-size: 0.72rem; padding: 3px 8px; border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16); color: #86efac; font-weight: 600;
+    }
+    .error-card {
+      background: rgba(239, 68, 68, 0.14); border: 1px solid var(--red);
+      color: #fecaca; padding: 18px; border-radius: 16px; text-align: center;
+    }
+    .note { font-size: 0.8rem; color: var(--muted); margin-top: 8px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <img src="guardian-shield.jpg" alt="নারী সুরক্ষা" onerror="this.style.display='none'" />
+      <div>
+        <h1>নারী সুরক্ষা লাইভ ট্র্যাকার</h1>
+        <div class="sub" id="deviceLabel">আইডি যাচাই করা হচ্ছে...</div>
+      </div>
+    </div>
+
+    <div id="errorBox" class="error-card" style="display:none;"></div>
+
+    <div id="mainContent" style="display:none; flex-direction:column; gap:14px;">
+      <div id="sosBanner" class="sos-banner"></div>
+
+      <div id="allowCard" class="card" style="display:none;">
+        <div class="card-title">
+          <span>অ্যালার্ট ও কানেকশন অনুমতি</span>
+          <span class="pill" id="contactBadge"></span>
+        </div>
+        <button id="allowBtn" class="btn btn-allow">Allow — জরুরি অ্যালার্ট চালু করুন</button>
+        <div class="note" id="allowNote">এই বাটনে চাপলে প্রেরকের অ্যাপে আপনার নামের পাশে সবুজ ডট দেখাবে।</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>লাইভ স্ট্যাটাস</span>
+          <span class="pill" id="syncPill">আপডেট হচ্ছে...</span>
+        </div>
+        <div class="grid">
+          <div class="stat">
+            <div class="label">ব্যাটারি</div>
+            <div class="val" id="batteryVal">--</div>
+          </div>
+          <div class="stat">
+            <div class="label">শেষ আপডেট</div>
+            <div class="val" id="timeVal">--</div>
+          </div>
+          <div class="stat">
+            <div class="label">অবস্থা</div>
+            <div class="val" id="reasonVal">--</div>
+          </div>
+          <div class="stat">
+            <div class="label">লোকেশন পিং</div>
+            <div class="val" id="pingVal">--</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>লাইভ লোকেশন ম্যাপ</span>
+          <button id="refreshBtn" class="btn btn-small" type="button">রিফ্রেশ</button>
+        </div>
+        <div id="map"></div>
+        <div id="mapPlaceholder" class="empty-box">লোকেশন ডেটা লোড হচ্ছে...</div>
+        <a id="gmapsBtn" class="btn btn-maps" href="#" target="_blank" rel="noopener" style="display:none;">
+          Google Maps-এ রাস্তা দেখুন
+        </a>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>জরুরি অডিও রেকর্ডিং</span>
+          <span class="sub" id="audioCount">০ টি</span>
+        </div>
+        <div id="audioList" class="audio-list">
+          <div class="empty-box">এখনো কোনো জরুরি অডিও রেকর্ডিং পাওয়া যায়নি।</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    (function () {
+      const DB_URL = "https://nari-suraksha-51ee3-default-rtdb.asia-southeast1.firebasedatabase.app";
+      const SUPABASE_URL = "https://ojomthmigascxjpkjocg.supabase.co";
+      const SUPABASE_KEY = "sb_publishable_ayAtaNugOtrax8egVNVPPg_wRvgX58Q";
+      const SUPABASE_BUCKET_ENCODED = "SOS%20-audio";
+
+      const params = new URLSearchParams(window.location.search);
+      const deviceId = (params.get("id") || "").trim();
+      const cParam = (params.get("c") || "").trim();
+
+      const validDevice = /^NS-[A-Za-z0-9_-]{3,40}$/.test(deviceId);
+      const validContact = /^[1-9][0-9]{0,2}$/.test(cParam);
+      const contactKey = validContact ? ("c" + cParam) : null;
+
+      const el = (id) => document.getElementById(id);
+      const esc = (s) => String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+      if (!validDevice) {
+        el("deviceLabel").textContent = "ভুল বা অসম্পূর্ণ লিংক";
+        el("errorBox").style.display = "block";
+        el("errorBox").innerHTML = "সঠিক ট্র্যাকিং লিংক পাওয়া যায়নি।<br/>প্রেরকের কাছ থেকে পাওয়া পুরো লিংকটি দিয়ে আবার খুলুন।";
+        return;
+      }
+
+      el("deviceLabel").textContent = "ডিভাইস আইডি: " + deviceId;
+      el("mainContent").style.display = "flex";
+
+      if (contactKey) {
+        el("allowCard").style.display = "block";
+        el("contactBadge").textContent = "কন্টাক্ট #" + cParam;
+      }
+
+      let map = null;
+      let marker = null;
+      let isFetching = false;
+      let lastAudioSignature = "";
+      let prevSosState = false;
+      const audioBlobCache = {};
+
+      function formatTime(ms) {
+        const n = Number(ms);
+        if (!n || n <= 0) return "তথ্য নেই";
+        try {
+          return new Date(n).toLocaleString("bn-IN", {
+            day: "2-digit", month: "short",
+            hour: "2-digit", minute: "2-digit", second: "2-digit"
+          });
+        } catch (_) {
+          return new Date(n).toLocaleString();
+        }
+      }
+
+      function formatReason(reason) {
+        const mapReasons = {
+          "SAFE_ZONE_INSIDE": "নিরাপদ জোনে আছেন",
+          "SOS_TRIGGERED": "জরুরি SOS চালু",
+          "MANUAL_SOS": "ম্যানুয়াল SOS",
+          "SHAKE_SOS": "শেক SOS চালু",
+          "VOICE_SOS": "ভয়েস SOS চালু",
+          "POWER_BUTTON_SOS": "পাওয়ার বাটন SOS",
+          "HEARTBEAT": "স্বাভাবিক আপডেট"
+        };
+        return mapReasons[reason] || (reason ? String(reason) : "তথ্য নেই");
+      }
+
+      function playAlertTone() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(880, ctx.currentTime);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.35);
+        } catch (_) {}
+      }
+
+      function setConnectedUI(allowedAt) {
+        const btn = el("allowBtn");
+        btn.className = "btn btn-connected";
+        btn.disabled = true;
+        btn.textContent = "🟢 কানেক্টেড (অনুমতি দেওয়া হয়েছে)";
+        el("allowNote").textContent = allowedAt
+          ? ("সর্বশেষ কানেক্ট: " + formatTime(allowedAt))
+          : "প্রেরকের অ্যাপে আপনার সবুজ ডট চালু হয়ে গেছে।";
+      }
+
+      async function checkSubscriberStatus() {
+        if (!contactKey) return;
+        try {
+          const res = await fetch(`${DB_URL}/devices/${encodeURIComponent(deviceId)}/subscribers/${contactKey}.json`, { cache: "no-store" });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data === true || (data && data.active === true)) {
+            setConnectedUI(data && data.allowed_at);
+          }
+        } catch (_) {}
+      }
+
+      if (contactKey) {
+        el("allowBtn").addEventListener("click", async () => {
+          const btn = el("allowBtn");
+          btn.disabled = true;
+          btn.textContent = "কানেক্ট হচ্ছে...";
+          try {
+            if ("Notification" in window && Notification.permission === "default") {
+              try { await Notification.requestPermission(); } catch (_) {}
+            }
+            const payload = {
+              active: true,
+              allowed_at: Date.now(),
+              source: "github_track_web"
+            };
+            const res = await fetch(`${DB_URL}/devices/${encodeURIComponent(deviceId)}/subscribers/${contactKey}.json`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            setConnectedUI(payload.allowed_at);
+          } catch (err) {
+            btn.disabled = false;
+            btn.textContent = "আবার চেষ্টা করুন (Allow)";
+            el("allowNote").textContent = "কানেক্ট করতে সমস্যা হয়েছে। ইন্টারনেট চেক করে আবার চাপুন।";
+          }
+        });
+      }
+
+      function updateMap(lat, lng, isSafeInside) {
+        const mapEl = el("map");
+        const phEl = el("mapPlaceholder");
+        const gmapsBtn = el("gmapsBtn");
+
+        if (isSafeInside) {
+          mapEl.style.display = "none";
+          gmapsBtn.style.display = "none";
+          phEl.style.display = "block";
+          phEl.textContent = "ব্যবহারকারী বর্তমানে নিরাপদ জোনে (Safe Zone) আছেন, তাই গোপনীয়তার জন্য ম্যাপ বন্ধ রাখা হয়েছে।";
+          return;
+        }
+
+        if (!Number.isFinite(lat) || !Number.isFinite(lng) || (lat === 0 && lng === 0)) {
+          mapEl.style.display = "none";
+          gmapsBtn.style.display = "none";
+          phEl.style.display = "block";
+          phEl.textContent = "এখনো কোনো GPS লোকেশন পাওয়া যায়নি।";
+          return;
+        }
+
+        phEl.style.display = "none";
+        mapEl.style.display = "block";
+        gmapsBtn.style.display = "inline-flex";
+        gmapsBtn.href = `https://www.google.com/maps?q=${lat},${lng}`;
+
+        if (!map) {
+          map = L.map("map").setView([lat, lng], 16);
+          L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 19,
+            attribution: "&copy; OpenStreetMap"
+          }).addTo(map);
+          marker = L.marker([lat, lng]).addTo(map);
+          setTimeout(() => map.invalidateSize(), 200);
+        } else {
+          marker.setLatLng([lat, lng]);
+          map.panTo([lat, lng]);
+        }
+      }
+
+      async function loadAndPlayAudio(storagePath, btn, holder) {
+        btn.disabled = true;
+        btn.textContent = "লোড হচ্ছে...";
+        try {
+          let blobUrl = audioBlobCache[storagePath];
+          if (!blobUrl) {
+            const safePath = String(storagePath).split("/").map(encodeURIComponent).join("/");
+            const publicUrl = `${SUPABASE_URL}/storage/v1/object/public/${SUPABASE_BUCKET_ENCODED}/${safePath}`;
+            const authUrl = `${SUPABASE_URL}/storage/v1/object/${SUPABASE_BUCKET_ENCODED}/${safePath}`;
+
+            let res = await fetch(publicUrl);
+            if (!res.ok) {
+              res = await fetch(authUrl, { headers: { "apikey": SUPABASE_KEY } });
+            }
+            if (!res.ok) throw new Error("Audio HTTP " + res.status);
+            const blob = await res.blob();
+            blobUrl = URL.createObjectURL(blob);
+            audioBlobCache[storagePath] = blobUrl;
+          }
+          holder.innerHTML = "";
+          const audio = document.createElement("audio");
+          audio.controls = true;
+          audio.src = blobUrl;
+          holder.appendChild(audio);
+          try { await audio.play(); } catch (_) {}
+          btn.textContent = "চালু আছে";
+        } catch (err) {
+          btn.disabled = false;
+          btn.textContent = "আবার চেষ্টা করুন";
+          holder.innerHTML = `<div class="audio-meta" style="color:#fca5a5;">অডিও লোড করা যায়নি (${esc(err.message)})</div>`;
+        }
+      }
+
+      function renderAudios(audioRecords) {
+        const listEl = el("audioList");
+        const items = audioRecords && typeof audioRecords === "object"
+          ? Object.values(audioRecords).filter(Boolean).sort((a, b) => (Number(b.recorded_at) || 0) - (Number(a.recorded_at) || 0))
+          : [];
+
+        el("audioCount").textContent = items.length + " টি";
+        const sig = items.map((x) => `${x.storage_path || x.file_name}_${x.uploaded_at || 0}`).join("|");
+        if (sig === lastAudioSignature) return;
+        lastAudioSignature = sig;
+
+        if (items.length === 0) {
+          listEl.innerHTML = `<div class="empty-box">এখনো কোনো জরুরি অডিও রেকর্ডিং পাওয়া যায়নি।</div>`;
+          return;
+        }
+
+        listEl.innerHTML = "";
+        items.forEach((rec) => {
+          const path = rec.storage_path || `${deviceId}/${rec.file_name || ""}`;
+          const sizeKb = rec.file_size_bytes ? Math.max(1, Math.round(rec.file_size_bytes / 1024)) + " KB" : "";
+          const row = document.createElement("div");
+          row.className = "audio-item";
+          row.innerHTML = `
+            <div class="audio-top">
+              <div>
+                <div style="font-size:0.9rem;font-weight:600;">${esc(rec.file_name || "অডিও ক্লিপ")}</div>
+                <div class="audio-meta">${esc(formatTime(rec.recorded_at || rec.uploaded_at))}${sizeKb ? " • " + esc(sizeKb) : ""}</div>
+              </div>
+              <button class="btn btn-small" type="button">শুনুন</button>
+            </div>
+            <div class="player-holder"></div>
+          `;
+          const btn = row.querySelector("button");
+          const holder = row.querySelector(".player-holder");
+          btn.addEventListener("click", () => loadAndPlayAudio(path, btn, holder));
+          listEl.appendChild(row);
+        });
+      }
+
+      async function fetchTelemetry() {
+        if (isFetching) return;
+        isFetching = true;
+        try {
+          const res = await fetch(`${DB_URL}/emergency_backups/${encodeURIComponent(deviceId)}.json`, { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          el("syncPill").textContent = "লাইভ চালু";
+
+          if (!data) {
+            el("sosBanner").className = "sos-banner safe";
+            el("sosBanner").textContent = "সংযোগ প্রস্তুত — এখনো কোনো লোকেশন আপডেট আসেনি।";
+            el("batteryVal").textContent = "--";
+            el("timeVal").textContent = "--";
+            el("reasonVal").textContent = "অপেক্ষারত";
+            el("pingVal").textContent = "0";
+            updateMap(NaN, NaN, false);
+            renderAudios(null);
+            return;
+          }
+
+          const isSos = data.is_sos_active === true;
+          const isSafeInside = data.reason === "SAFE_ZONE_INSIDE";
+
+          if (isSos) {
+            el("sosBanner").className = "sos-banner active";
+            el("sosBanner").textContent = "🚨 জরুরি SOS চালু আছে! দ্রুত যোগাযোগ করুন।";
+            if (!prevSosState) {
+              playAlertTone();
+              if ("Notification" in window && Notification.permission === "granted") {
+                try { new Notification("🚨 নারী সুরক্ষা SOS অ্যালার্ট!", { body: "জরুরি অবস্থা চালু হয়েছে। লাইভ লোকেশন দেখুন।" }); } catch (_) {}
+              }
+            }
+          } else if (isSafeInside) {
+            el("sosBanner").className = "sos-banner zone";
+            el("sosBanner").textContent = "🏠 নিরাপদ জোনে (Safe Zone) আছেন";
+          } else {
+            el("sosBanner").className = "sos-banner safe";
+            el("sosBanner").textContent = "🛡️ অবস্থা স্বাভাবিক (SOS বন্ধ)";
+          }
+          prevSosState = isSos;
+
+          const bat = Number(data.battery_pct);
+          el("batteryVal").textContent = (Number.isFinite(bat) && bat >= 0) ? (bat + "%") : "তথ্য নেই";
+          el("timeVal").textContent = formatTime(data.timestamp || data.last_location_time);
+          el("reasonVal").textContent = formatReason(data.reason);
+          el("pingVal").textContent = data.ping_count != null ? String(data.ping_count) : "0";
+
+          const lat = parseFloat(data.latitude);
+          const lng = parseFloat(data.longitude);
+          updateMap(lat, lng, isSafeInside);
+          renderAudios(data.audio_records);
+        } catch (err) {
+          el("syncPill").textContent = "রিট্রাই হচ্ছে...";
+        } finally {
+          isFetching = false;
+        }
+      }
+
+      el("refreshBtn").addEventListener("click", fetchTelemetry);
+      checkSubscriberStatus();
+      fetchTelemetry();
+      setInterval(fetchTelemetry, 5000);
+    })();
+  </script>
+</body>
+</html>
