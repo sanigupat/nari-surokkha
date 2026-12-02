@@ -815,6 +815,100 @@
   .ns-glow-foot strong {
     color: #e2e8f0;
   }
+
+  @media (min-width: 768px) {
+    .ns-steps-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+    .ns-visual-slot {
+      grid-column: span 2;
+    }
+  }
+  .ns-visual-slot {
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    box-shadow: 0 10px 28px rgba(2, 6, 23, 0.55), 0 0 22px rgba(56, 189, 248, 0.16);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: zoom-in;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .ns-visual-slot:hover {
+    transform: translateY(-4px);
+    border-color: #34d399;
+    box-shadow: 0 14px 34px rgba(2, 6, 23, 0.65), 0 0 26px rgba(52, 211, 153, 0.24);
+  }
+  .ns-visual-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .ns-visual-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.55rem 0.9rem;
+    background: rgba(7, 11, 22, 0.92);
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 0.78rem;
+    color: #cbd5e1;
+  }
+  .ns-visual-bar span strong {
+    color: #38bdf8;
+  }
+  .ns-zoom-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    background: rgba(52, 211, 153, 0.15);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    color: #34d399;
+    font-weight: 700;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+  #nsMagicModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(2, 6, 23, 0.92);
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  #nsMagicModal.open {
+    display: flex;
+  }
+  #nsMagicModal img {
+    max-width: 96vw;
+    max-height: 88vh;
+    border-radius: 0.9rem;
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+  }
+  #nsMagicClose {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    border: 1px solid rgba(248, 250, 252, 0.3);
+    background: rgba(15, 23, 42, 0.9);
+    color: #f8fafc;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
 </style>
 </head>
 <body class="text-slate-100 font-sans antialiased selection:bg-electricCyan selection:text-deepBlue">
@@ -2516,6 +2610,12 @@
     if (sbCard) sbCard.addEventListener('click', runLiveSyncBurst);
 })();
 </script>
+
+<div id="nsMagicModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <button id="nsMagicClose" type="button" onclick="document.getElementById('nsMagicModal').classList.remove('open')" aria-label="Close">&times;</button>
+  <img src="magic-link-guide.png?v=1" alt="Nari Suraksha Magic Link 4-Step Full Guide">
+</div>
+
 </body>
 </html>
 
