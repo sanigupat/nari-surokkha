@@ -844,8 +844,9 @@
   }
   .ns-visual-slot img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    object-fit: contain;
+    background: #070b16;
     display: block;
   }
   .ns-visual-bar {
@@ -1879,6 +1880,13 @@
               <span class="ns-step-badge"><i class="fa-solid fa-circle-check"></i> Step 4</span>
               <h4>Green Dot &amp; 24/7 Live Check</h4>
               <p>'Allow' korlei user-er app-e <strong>Green Dot</strong> hoye jabe. Erpor guardian jokhon icche oi eki link-e tap kore <strong>Live Map, Battery %, Last Update Time o Emergency Audio Recording</strong> dekhte o shunte parben.</p>
+            </div>
+            <div class="ns-visual-slot" onclick="document.getElementById('nsMagicModal').classList.add('open')" title="Click to zoom">
+              <img src="magic-link-guide.png?v=2" alt="Nari Suraksha Magic Link 4-Step Visual Guide" loading="lazy">
+              <div class="ns-visual-bar">
+                <span><i class="fa-solid fa-eye" style="color:#38bdf8;"></i> <strong>Visual Guide:</strong> Red Dot theke Green Dot &amp; Live Tracking</span>
+                <span class="ns-zoom-chip"><i class="fa-solid fa-magnifying-glass-plus"></i> Tap to Zoom</span>
+              </div>
             </div>
           </div>
         </div>
