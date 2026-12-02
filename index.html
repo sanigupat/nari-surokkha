@@ -441,91 +441,304 @@
   #whats-new.ns-glow-updates {
     position: relative;
     padding: 5.5rem 1.25rem;
-    background: radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.10), transparent 40%),
-                radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.12), transparent 45%),
-                linear-gradient(180deg, rgba(10, 15, 30, 0.96) 0%, rgba(7, 11, 22, 0.99) 100%);
-    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    background: radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.12), transparent 40%),
+                radial-gradient(circle at 88% 78%, rgba(168, 85, 247, 0.14), transparent 45%),
+                radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.08), transparent 50%),
+                linear-gradient(180deg, rgba(10, 15, 30, 0.97) 0%, rgba(7, 11, 22, 0.99) 100%);
+    border-top: 1px solid rgba(148, 163, 184, 0.15);
     overflow: hidden;
   }
   .ns-glow-wrap {
-    max-width: 1200px;
+    max-width: 1220px;
     margin: 0 auto;
     position: relative;
     z-index: 2;
   }
   .ns-glow-head {
     text-align: center;
-    margin-bottom: 3rem;
+    margin-bottom: 2.8rem;
   }
   .ns-glow-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0.42rem 1rem;
+    gap: 0.5rem;
+    padding: 0.45rem 1.05rem;
     border-radius: 9999px;
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     color: #38bdf8;
     background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    box-shadow: 0 0 22px rgba(56, 189, 248, 0.22);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    box-shadow: 0 0 24px rgba(56, 189, 248, 0.25);
     margin-bottom: 1rem;
   }
   .ns-glow-head h2 {
-    font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+    font-size: clamp(1.8rem, 3.6vw, 2.55rem);
     font-weight: 800;
     color: #f8fafc;
-    margin: 0 0 0.65rem;
+    margin: 0 0 0.75rem;
     letter-spacing: -0.02em;
   }
   .ns-glow-head p {
     color: #94a3b8;
     font-size: 0.98rem;
-    max-width: 650px;
+    max-width: 720px;
     margin: 0 auto;
-    line-height: 1.6;
+    line-height: 1.65;
+  }
+
+  /* Magic Link Featured Box */
+  .ns-magic-box {
+    position: relative;
+    padding: 2rem 1.65rem;
+    margin-bottom: 3rem;
+    border-radius: 1.35rem;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(17, 24, 39, 0.82));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    box-shadow: 0 14px 40px rgba(2, 6, 23, 0.6), 0 0 34px rgba(56, 189, 248, 0.14);
+    overflow: hidden;
+  }
+  .ns-magic-box::before {
+    content: "";
+    position: absolute;
+    top: -60px;
+    left: -60px;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.22), transparent 70%);
+    pointer-events: none;
+  }
+  .ns-magic-box::after {
+    content: "";
+    position: absolute;
+    bottom: -60px;
+    right: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(52, 211, 153, 0.20), transparent 70%);
+    pointer-events: none;
+  }
+  .ns-magic-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.4rem;
+  }
+  .ns-magic-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .ns-magic-icon {
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    color: #22d3ee;
+    background: rgba(34, 211, 238, 0.16);
+    border: 1px solid rgba(34, 211, 238, 0.55);
+    box-shadow: 0 0 22px rgba(34, 211, 238, 0.30);
+    flex-shrink: 0;
+  }
+  .ns-magic-title-wrap h3 {
+    font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+    font-weight: 800;
+    color: #f8fafc;
+    margin: 0 0 0.25rem;
+  }
+  .ns-magic-title-wrap p {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* Red vs Green Status Strip */
+  .ns-status-strip {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.6rem;
+  }
+  .ns-status-pill {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1rem 1.1rem;
+    border-radius: 0.95rem;
+    font-size: 0.87rem;
+    line-height: 1.55;
+  }
+  .ns-status-red {
+    background: rgba(244, 63, 94, 0.10);
+    border: 1px solid rgba(244, 63, 94, 0.42);
+    color: #fecdd3;
+    box-shadow: 0 0 18px rgba(244, 63, 94, 0.14);
+  }
+  .ns-status-green {
+    background: rgba(16, 185, 129, 0.10);
+    border: 1px solid rgba(16, 185, 129, 0.42);
+    color: #d1fae5;
+    box-shadow: 0 0 18px rgba(16, 185, 129, 0.14);
+  }
+  .ns-dot {
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 50%;
+    margin-top: 0.3rem;
+    flex-shrink: 0;
+  }
+  .ns-dot-red {
+    background: #fb7185;
+    box-shadow: 0 0 12px #fb7185;
+    animation: nsPulseRed 1.8s infinite;
+  }
+  .ns-dot-green {
+    background: #34d399;
+    box-shadow: 0 0 12px #34d399;
+    animation: nsPulseGreen 1.8s infinite;
+  }
+  @keyframes nsPulseRed {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.65); }
+    50% { box-shadow: 0 0 0 8px rgba(251, 113, 133, 0); }
+  }
+  @keyframes nsPulseGreen {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+    50% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+  }
+
+  /* 4-Step Guide Grid */
+  .ns-steps-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.05rem;
+  }
+  .ns-step-card {
+    --sg: #38bdf8;
+    --sg-soft: rgba(56, 189, 248, 0.16);
+    padding: 1.15rem 1.1rem;
+    border-radius: 1rem;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .ns-step-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--sg);
+    box-shadow: 0 8px 24px rgba(2, 6, 23, 0.5), 0 0 18px var(--sg-soft);
+  }
+  .ns-step-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--sg);
+    background: var(--sg-soft);
+    border: 1px solid var(--sg);
+    padding: 0.25rem 0.65rem;
+    border-radius: 9999px;
+    margin-bottom: 0.7rem;
+  }
+  .ns-step-card h4 {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #f8fafc;
+    margin: 0 0 0.45rem;
+  }
+  .ns-step-card p {
+    font-size: 0.84rem;
+    color: #cbd5e1;
+    line-height: 1.58;
+    margin: 0;
+  }
+  .ns-st-1 { --sg: #fb7185; --sg-soft: rgba(251, 113, 133, 0.18); }
+  .ns-st-2 { --sg: #38bdf8; --sg-soft: rgba(56, 189, 248, 0.18); }
+  .ns-st-3 { --sg: #fbbf24; --sg-soft: rgba(251, 191, 36, 0.18); }
+  .ns-st-4 { --sg: #34d399; --sg-soft: rgba(52, 211, 153, 0.18); }
+
+  /* 8 Detailed Smart Guard Cards */
+  .ns-subhead {
+    text-align: center;
+    margin-bottom: 1.8rem;
+  }
+  .ns-subhead h3 {
+    font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+    font-weight: 800;
+    color: #f8fafc;
+    margin: 0 0 0.45rem;
+  }
+  .ns-subhead p {
+    font-size: 0.93rem;
+    color: #94a3b8;
+    margin: 0;
   }
   .ns-glow-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.35rem;
+    grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+    gap: 1.4rem;
   }
   .ns-gcard {
     --glow: #38bdf8;
     --glow-soft: rgba(56, 189, 248, 0.18);
     position: relative;
-    padding: 1.55rem 1.4rem;
-    border-radius: 1.15rem;
-    background: rgba(15, 23, 42, 0.72);
+    padding: 1.6rem 1.45rem;
+    border-radius: 1.2rem;
+    background: rgba(15, 23, 42, 0.76);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(148, 163, 184, 0.16);
-    box-shadow: 0 10px 28px rgba(2, 6, 23, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    box-shadow: 0 10px 28px rgba(2, 6, 23, 0.48);
     transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
   }
   .ns-gcard::before {
     content: "";
     position: absolute;
     top: -45px;
     right: -45px;
-    width: 135px;
-    height: 135px;
+    width: 155px;
+    height: 155px;
     border-radius: 50%;
     background: radial-gradient(circle, var(--glow-soft) 0%, transparent 72%);
     pointer-events: none;
     transition: transform 0.35s ease, opacity 0.35s ease;
-    opacity: 0.85;
+    opacity: 0.9;
   }
   .ns-gcard:hover {
     transform: translateY(-6px);
     border-color: var(--glow);
-    box-shadow: 0 14px 34px rgba(2, 6, 23, 0.6), 0 0 26px var(--glow-soft);
+    box-shadow: 0 14px 36px rgba(2, 6, 23, 0.65), 0 0 28px var(--glow-soft);
   }
   .ns-gcard:hover::before {
-    transform: scale(1.28);
+    transform: scale(1.3);
     opacity: 1;
+  }
+  .ns-gcard-head {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 2;
   }
   .ns-gicon {
     width: 3rem;
@@ -539,33 +752,64 @@
     background: var(--glow-soft);
     border: 1px solid var(--glow);
     box-shadow: 0 0 18px var(--glow-soft);
-    margin-bottom: 1.05rem;
+    flex-shrink: 0;
   }
-  .ns-gcard h3 {
-    font-size: 1.05rem;
-    font-weight: 700;
+  .ns-gcard h4 {
+    font-size: 1.06rem;
+    font-weight: 800;
     color: #f8fafc;
-    margin: 0 0 0.5rem;
-    line-height: 1.35;
-  }
-  .ns-gcard p {
-    font-size: 0.88rem;
-    color: #cbd5e1;
-    line-height: 1.6;
     margin: 0;
+    line-height: 1.3;
   }
-  .ns-g-red    { --glow: #fb7185; --glow-soft: rgba(251, 113, 133, 0.20); }
-  .ns-g-cyan   { --glow: #22d3ee; --glow-soft: rgba(34, 211, 238, 0.20); }
-  .ns-g-amber  { --glow: #fbbf24; --glow-soft: rgba(251, 191, 36, 0.20); }
-  .ns-g-purple { --glow: #c084fc; --glow-soft: rgba(192, 132, 252, 0.20); }
-  .ns-g-green  { --glow: #34d399; --glow-soft: rgba(52, 211, 153, 0.20); }
-  .ns-g-pink   { --glow: #f472b6; --glow-soft: rgba(244, 114, 182, 0.20); }
-  .ns-g-teal   { --glow: #2dd4bf; --glow-soft: rgba(45, 212, 191, 0.20); }
-  .ns-g-indigo { --glow: #818cf8; --glow-soft: rgba(129, 140, 248, 0.22); }
-  .ns-glow-foot {
-    margin-top: 2.6rem;
-    text-align: center;
+  .ns-gcard-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--glow);
+    margin-top: 0.18rem;
+  }
+  .ns-glist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.62rem;
+    position: relative;
+    z-index: 2;
+  }
+  .ns-glist li {
     font-size: 0.86rem;
+    color: #cbd5e1;
+    line-height: 1.58;
+    padding-left: 1.15rem;
+    position: relative;
+  }
+  .ns-glist li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    top: -1px;
+    color: var(--glow);
+    font-weight: 900;
+    font-size: 1.1rem;
+  }
+  .ns-glist li strong {
+    color: #f1f5f9;
+    font-weight: 700;
+  }
+  .ns-g-red    { --glow: #fb7185; --glow-soft: rgba(251, 113, 133, 0.22); }
+  .ns-g-cyan   { --glow: #22d3ee; --glow-soft: rgba(34, 211, 238, 0.22); }
+  .ns-g-amber  { --glow: #fbbf24; --glow-soft: rgba(251, 191, 36, 0.22); }
+  .ns-g-purple { --glow: #c084fc; --glow-soft: rgba(192, 132, 252, 0.22); }
+  .ns-g-green  { --glow: #34d399; --glow-soft: rgba(52, 211, 153, 0.22); }
+  .ns-g-pink   { --glow: #f472b6; --glow-soft: rgba(244, 114, 182, 0.22); }
+  .ns-g-teal   { --glow: #2dd4bf; --glow-soft: rgba(45, 212, 191, 0.22); }
+  .ns-g-indigo { --glow: #818cf8; --glow-soft: rgba(129, 140, 248, 0.24); }
+  .ns-glow-foot {
+    margin-top: 2.8rem;
+    text-align: center;
+    font-size: 0.88rem;
     color: #94a3b8;
   }
   .ns-glow-foot strong {
@@ -1483,61 +1727,194 @@
     </section>
 
     <!-- FOOTER -->
-        <section class="ns-updates-section ns-glow-updates" id="whats-new">
+            <section class="ns-updates-section ns-glow-updates" id="whats-new">
       <div class="ns-glow-wrap">
         <div class="ns-glow-head">
-          <span class="ns-glow-pill"><i class="fa-solid fa-sparkles"></i> What's New • v4.0 Smart Guard Update</span>
-          <h2>Notun Smart Safety Upgrades</h2>
-          <p>Bastob jiboner routine ar emergency mathay rekhe Nari Suraksha-te jog kora hoyeche 8-ti advanced, zero-false-alarm suraksha feature:</p>
+          <span class="ns-glow-pill"><i class="fa-solid fa-wand-magic-sparkles"></i> What's New • v4.0 Full Smart Guard &amp; Magic Link Guide</span>
+          <h2>Notun Safety Tools &amp; Magic Link — Full Guide</h2>
+          <p>Proti-ti notun suraksha tool bastobe kivabe kaj kore, bipod ghotle guardian-der phone-e thik ki ki proman jay ebong Magic Link kivabe Red theke Green korben—sob ekhane step-by-step bojano holo:</p>
+        </div>
+
+        <!-- MAGIC LINK STEP-BY-STEP GUIDE -->
+        <div class="ns-magic-box">
+          <div class="ns-magic-top">
+            <div class="ns-magic-title-wrap">
+              <div class="ns-magic-icon"><i class="fa-solid fa-link"></i></div>
+              <div>
+                <h3>Magic Link Live Tracking — Step-by-Step Guide</h3>
+                <p>Guardian-er phone-e kono alada app download ba login korte hobe na—shudhu SMS-e asha personal link diyei browser-e live location, battery % o audio dekha jabe.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ns-status-strip">
+            <div class="ns-status-pill ns-status-red">
+              <span class="ns-dot ns-dot-red"></span>
+              <div>
+                <strong>Red Dot (Not Connected / Pending):</strong> Prothome guardian-er number add korle ba link pathale app-e contact-er pashe <strong>Red Dot</strong> dekhabe. Guardian joto-kkhon na link open kore <strong>'Allow'</strong> korchen, eta <strong>Red-ei thakbe</strong>—er mane live connection ekhono active hoyni.
+              </div>
+            </div>
+            <div class="ns-status-pill ns-status-green">
+              <span class="ns-dot ns-dot-green"></span>
+              <div>
+                <strong>Green Dot (Live Connected &amp; Ready):</strong> Guardian link khule <strong>'Allow'</strong> button-e tap korar sathe sathei user-er app-e oi contact-er pashe <strong>Green Dot</strong> jwole uthbe! Er mane live GPS map, battery status ebong emergency audio sync 100% ready.
+              </div>
+            </div>
+          </div>
+
+          <div class="ns-steps-grid">
+            <div class="ns-step-card ns-st-1">
+              <span class="ns-step-badge"><i class="fa-solid fa-paper-plane"></i> Step 1</span>
+              <h4>SMS-e Magic Link Pathano</h4>
+              <p>User app-e guardian-er number save kore Magic Link SMS pathale (ba SOS on hole) phone-er unique secret link sorasori guardian-er SMS inbox-e chole jay. Ei somoy contact-er pashe <strong>Red Dot</strong> thakbe.</p>
+            </div>
+
+            <div class="ns-step-card ns-st-2">
+              <span class="ns-step-badge"><i class="fa-solid fa-globe"></i> Step 2</span>
+              <h4>Browser-e Link Open Kora</h4>
+              <p>Guardian SMS-e asha oi link-e tap korlei kono extra app charai sorasori Chrome ba phone-er normal browser-e Nari Suraksha Live Tracking Page khule jabe.</p>
+            </div>
+
+            <div class="ns-step-card ns-st-3">
+              <span class="ns-step-badge"><i class="fa-solid fa-hand-pointer"></i> Step 3</span>
+              <h4>'Allow' Button-e Tap Kora</h4>
+              <p>Tracking page khular por screen-e dekha <strong>'Allow'</strong> button-e tap korte hobe. Security-r jonno 'Allow' na korle approval complete hoy na ebong status <strong>Red-ei</strong> theke jay.</p>
+            </div>
+
+            <div class="ns-step-card ns-st-4">
+              <span class="ns-step-badge"><i class="fa-solid fa-circle-check"></i> Step 4</span>
+              <h4>Green Dot &amp; 24/7 Live Check</h4>
+              <p>'Allow' korlei user-er app-e <strong>Green Dot</strong> hoye jabe. Erpor guardian jokhon icche oi eki link-e tap kore <strong>Live Map, Battery %, Last Update Time o Emergency Audio Recording</strong> dekhte o shunte parben.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8 DETAILED SMART GUARDS -->
+        <div class="ns-subhead">
+          <h3>8-ti Smart Guard Tool — Bistariro Biboron</h3>
+          <p>Proti-ti tool kon obosthay silent thake ebong ashol bipode thik ki action ney, tar puro details:</p>
         </div>
 
         <div class="ns-glow-grid">
           <div class="ns-gcard ns-g-red">
-            <div class="ns-gicon"><i class="fa-solid fa-power-off"></i></div>
-            <h3>Smart Power-Off Guard</h3>
-            <p>Normal battery sesh ba nijer phone bondho korle kono panic noy—kintu bipode ba locked obosthay jor kore phone off korlei guardian-der kache last location shoho alert chole jabe.</p>
+            <div class="ns-gcard-head">
+              <div class="ns-gicon"><i class="fa-solid fa-power-off"></i></div>
+              <div>
+                <h4>Smart Power-Off Guard</h4>
+                <span class="ns-gcard-tag">Forced Shutdown Protection</span>
+              </div>
+            </div>
+            <ul class="ns-glist">
+              <li><strong>Normal Use-e Zero Panic:</strong> Battery ekdom sesh hoye phone off hole ba barite (Safe Zone-e) nijer icchey phone bondho korle kono bhua alert jay na.</li>
+              <li><strong>Ashol Bipode Instant Action:</strong> SOS chalu thakle ba baire phone locked obosthay keu jor kore switch-off korte gelei system sathe sathe alert hoye jay.</li>
+              <li><strong>Guardian SMS-e Full Proof:</strong> Guardian-der kache SMS-e jay—<strong>Suspicious Shutdown alert, phone locked chilo na unlocked, Battery %, exact somoy o Google Maps Live Location link</strong>.</li>
+              <li><strong>Hard Power-Off Detection:</strong> Keu power button chepe dhore jor kore hard-off kore dileo, phone abar on howa matroi system sheta detect kore record kore rakhe.</li>
+            </ul>
           </div>
 
           <div class="ns-gcard ns-g-cyan">
-            <div class="ns-gicon"><i class="fa-solid fa-sim-card"></i></div>
-            <h3>Smart SIM Guard</h3>
-            <p>SIM porishkar ba notun SIM bodlanor shomoy kono bhua alert jabe na. Shondehojonok bhabe SIM khule notun SIM lagano matroi guardian-ra location o network update paben.</p>
+            <div class="ns-gcard-head">
+              <div class="ns-gicon"><i class="fa-solid fa-sim-card"></i></div>
+              <div>
+                <h4>Smart SIM Guard</h4>
+                <span class="ns-gcard-tag">Anti-Tamper SIM Alert</span>
+              </div>
+            </div>
+            <ul class="ns-glist">
+              <li><strong>Normal SIM Change-e Bhua Alert Noy:</strong> Barite SIM porishkar kora, tray khola ba nijer notun SIM bodlanor somoy paribar-ke ojotha alert pathabe na.</li>
+              <li><strong>Shondehojonok SIM Khulley Backup:</strong> Bipoder somoy ba baire phone locked obosthay keu SIM khule felle system sathe sathe last location o battery cloud-e save kore rakhe.</li>
+              <li><strong>Notun SIM Laganor Sathe Sathei SMS:</strong> Pore oi phone-e jekono notun ba purono SIM lagano matroi <strong>notun SIM operator-er naam, fresh GPS location, Battery % o somoy</strong> shoho guardian-der SMS chole jay.</li>
+            </ul>
           </div>
 
           <div class="ns-gcard ns-g-amber">
-            <div class="ns-gicon"><i class="fa-solid fa-burst"></i></div>
-            <h3>Severe Impact Guard</h3>
-            <p>Bipoder muhurte phone chiniye newa ba jore achar mere bhenge dewar cheshta hole, phone bondho howar agei last GPS location o battery status cloud-e save hoye jabe.</p>
+            <div class="ns-gcard-head">
+              <div class="ns-gicon"><i class="fa-solid fa-burst"></i></div>
+              <div>
+                <h4>Severe Impact Guard</h4>
+                <span class="ns-gcard-tag">Phone Snatch &amp; Smash Shield</span>
+              </div>
+            </div>
+            <ul class="ns-glist">
+              <li><strong>Jore Achar ba Dhakka Dhora:</strong> Bipoder muhurte keu phone chiniye niye jore achar mere bhenge dewar cheshta korle sensor oi second-ei heavy shock detect kore.</li>
+              <li><strong>Phone Dead Howar Agei Cloud Save:</strong> Screen bhenge jaowa ba phone bondho howar agei last GPS location o battery status cloud-e surakshit hoye jay.</li>
+              <li><strong>Double-Check Protection:</strong> Haath theke phone pore gele ojotha SMS jay na—kintu jore dhakkar por-por keu phone off korte gele ba SIM khulle system sheta ashol hamla dhore guardian-der SMS pathiye dey.</li>
+            </ul>
           </div>
 
           <div class="ns-gcard ns-g-purple">
-            <div class="ns-gicon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
-            <h3>Zero-Loss Offline Sync</h3>
-            <p>Hothat internet bondho ba shondehojonok Flight Mode on holeo kono joruri data harabe na—offline-e surakshit thakbe ebong network firtei automatic sync hoye jabe.</p>
+            <div class="ns-gcard-head">
+              <div class="ns-gicon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+              <div>
+                <h4>Zero-Loss Offline Sync</h4>
+                <span class="ns-gcard-tag">Flight Mode &amp; No-Net Recovery</span>
+              </div>
+            </div>
+            <ul class="ns-glist">
+              <li><strong>Network Chole Geleo Data Harabe Na:</strong> Basement, lift ba durgom jaygay internet na thakleo kono emergency log ba location record noshto hoy na.</li>
+              <li><strong>Flight Mode Tampering Guard:</strong> Keu shondehojonok bhabe Flight Mode on kore connection kete dileo app offline-e shob tathyo safe queue-te joma rakhe.</li>
+              <li><strong>Automatic Sync:</strong> Mobile data ba Wi-Fi firtei user-er kono button na chepei jome thaka shob record automatically cloud-e update hoye jay.</li>
+            </ul>
           </div>
 
           <div class="ns-gcard ns-g-green">
-            <div class="ns-gicon"><i class="fa-solid fa-house-shield"></i></div>
-            <h3>Smart Safe Zone &amp; Battery Saver</h3>
-            <p>Bari ba nirapod jaygay thakle app extra background ping komiye phone-er charge bachay; ar baire berolei ba SOS-e live location o battery status update rakhe.</p>
+            <div class="ns-gcard-head">
+              <div class="ns-gicon"><i class="fa-solid fa-house-shield"></i></div>
+              <div>
+                <h4>Smart Safe Zone &amp; Battery Saver</h4>
+                <span class="ns-gcard-tag">Intelligent Power Management</span>
+              </div>
+            </div>
+            <ul class="ns-glist">
+              <li><strong>Nijer Safe Zone Set Kora:</strong> Bari, hostel ba office-er moto nirapod jayga Safe Zone hisebe save kore rakha jay.</li>
+              <li><strong>Charge Bachano:</strong> Safe Zone-er bhetore thakle app extra background GPS ping komiye dey, jate saradin phone-er battery druto sesh na hoy.</li>
+              <li><strong>Baire Berolei Active Tracking:</strong> Safe Zone-er baire berolei ba SOS on hole app active hoye jay ebong guardian-er Magic Link page-e live location o battery % update rakhe.</li>
+            </ul>
           </div>
 
           <div class="ns-gcard ns-g-pink">
-            <div class="ns-gicon"><i class="fa-solid fa-microphone-lines"></i></div>
-            <h3>Cloud Audio &amp; Location Trail</h3>
-            <p>Emergency obosthar audio record ebong location trail surakshit cloud backup-e joma thake, jate durbol network-eo kono guruttapurno proman noshto na hoy.</p>
+            <div class="ns-gcard-head">
+              <div class="ns-gicon"><i class="fa-solid fa-microphone-lines"></i></div>
+              <div>
+                <h4>Cloud Audio &amp; Location Trail</h4>
+                <span class="ns-gcard-tag">Permanent Emergency Evidence</span>
+              </div>
+            </div>
+            <ul class="ns-glist">
+              <li><strong>Stealth Audio Recording:</strong> Bipoder somoy charpasher aowaj automatically choto-choto clear audio clip hisebe background-e record hoye jay.</li>
+              <li><strong>Purono Proman Muche Jay Na:</strong> Notun location update ba notun ping eleo ager emergency audio clip ba location history cloud theke muche jay na.</li>
+              <li><strong>Browser Thekei Shona Jabe:</strong> Guardian nijer Magic Link khulei sorasori shob recorded audio play kore shunte o movement trail dekhte parben.</li>
+            </ul>
           </div>
 
           <div class="ns-gcard ns-g-teal">
-            <div class="ns-gicon"><i class="fa-solid fa-bell-slash"></i></div>
-            <h3>Zero False-Alarm Intelligence</h3>
-            <p>Proti-ti feature daily routine mathay rekhe toiri—jate battery sesh howa, SIM bodlano ba meeting-e phone off korar moto ghotonay poribar ojotha tension-e na pore.</p>
+            <div class="ns-gcard-head">
+              <div class="ns-gicon"><i class="fa-solid fa-bell-slash"></i></div>
+              <div>
+                <h4>Zero False-Alarm Intelligence</h4>
+                <span class="ns-gcard-tag">Real-Life Smart Filtering</span>
+              </div>
+            </div>
+            <ul class="ns-glist">
+              <li><strong>Shudhu Ekta Signal Noy:</strong> App kono decision newar age ekshathe check kore—phone locked kina, battery koto %, user Safe Zone-e achen kina ebong SOS on ache kina.</li>
+              <li><strong>Poribarer Shanti:</strong> Meeting-e phone bondho kora, charge sesh howa ba SIM bodlanor moto shabhabik ghotonay baba-ma ojotha tension-e porben na.</li>
+              <li><strong>Accurate Alert:</strong> Shudhu ashol bipod ba suspicious tampering bujhlei guardian-der kache emergency SMS o live alert jay.</li>
+            </ul>
           </div>
 
           <div class="ns-gcard ns-g-indigo">
-            <div class="ns-gicon"><i class="fa-solid fa-shield-halved"></i></div>
-            <h3>Tamper-Proof Privacy &amp; Guardian First</h3>
-            <p>Emergency SMS o live tracking link sorasori apnar save kora guardian-der kachei jay. Backup data strict security rule-e lock thake, tai bairer keu dekhte ba muchte parbe na.</p>
+            <div class="ns-gcard-head">
+              <div class="ns-gicon"><i class="fa-solid fa-shield-halved"></i></div>
+              <div>
+                <h4>Tamper-Proof Privacy &amp; Guardian First</h4>
+                <span class="ns-gcard-tag">Locked Cloud &amp; 24/7 Stability</span>
+              </div>
+            </div>
+            <ul class="ns-glist">
+              <li><strong>Sorasori Guardian Access:</strong> Emergency SMS, Magic Link ebong live audio shudhu apnar save kora guardian-der kachei jay—onyo karor kache noy.</li>
+              <li><strong>Strong Security Lock:</strong> Cloud-e save howa backup data strict security rule diye lock kora thake, tai bairer keu data khulte, dekhte ba delete korte parbe na.</li>
+              <li><strong>24/7 Health &amp; Permission Check:</strong> App background-e smooth cholar jonno niyomito permission o stability check kore, jate bipoder somoy kono tool bondho na thake.</li>
+            </ul>
           </div>
         </div>
 
