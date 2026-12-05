@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://narisurokkha.pages.dev/sitemap.xml
+Sitemap: https://narisurakkha.pages.dev/sitemap.xml

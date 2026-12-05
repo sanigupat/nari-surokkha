@@ -2,7 +2,7 @@
 
 **Zero Compromise on Privacy — Your Trusted Companion for Safe Night-Time Travel.**
 
-🌐 **Official Website & Live Tracking Portal:** [https://narisurokkha.pages.dev/](https://narisurokkha.pages.dev/)
+🌐 **Official Website & Live Tracking Portal:** [https://narisurakkha.pages.dev/](https://narisurakkha.pages.dev/)
 
 ---
 
@@ -12,7 +12,7 @@ Traveling alone—especially late at night or through areas with weak mobile net
 
 ### 1. Built for Night-Time & Low-Network Reliability
 - **Works Offline Without Internet:** Emergency triggers, local safety logs, and core protection layers continue functioning even when mobile data drops at night.
-- **Instant Magic Link Live Tracking:** Generate and share a real-time tracking link (`narisurokkha.pages.dev/track`) with trusted family members so they can monitor your exact route safely until you reach home.
+- **Instant Magic Link Live Tracking:** Generate and share a real-time tracking link (`narisurakkha.pages.dev/track`) with trusted family members so they can monitor your exact route safely until you reach home.
 - **One-Tap & Sensor-Based Emergency SOS:** Fast emergency alert activation designed for high-stress situations when unlocking the phone is difficult.
 
 ### 2. Zero-Compromise Privacy & Data Trust
@@ -29,7 +29,7 @@ Traveling alone—especially late at night or through areas with weak mobile net
 
 ## Technical Overview
 - **Platform:** Android (Built natively in Kotlin)
-- **Live Web & Tracking Portal:** [https://narisurokkha.pages.dev/](https://narisurokkha.pages.dev/)
+- **Live Web & Tracking Portal:** [https://narisurakkha.pages.dev/](https://narisurakkha.pages.dev/)
 - **Developer:** Snehasis Sengupta (West Bengal, India)
 
 ---
